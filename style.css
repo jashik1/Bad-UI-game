@@ -1,0 +1,165 @@
+body {
+        background-color: #f5f5f5;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 400px;
+        margin: 60px auto;
+        background-color: #ffffff;
+        padding: 24px 32px;
+        border-radius: 6px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+        margin-top: 0;
+        margin-bottom: 20px;
+        font-size: 24px;
+        text-align: center;
+        color: #333333;
+    }
+
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 14px;
+        color: #333333;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+        width: 100%;
+        padding: 8px 10px;
+        font-size: 14px;
+        border: 1px solid #cccccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+        border-color: #007bff;
+        outline: none;
+    }
+
+    .focus-placeholder::placeholder {
+        color: transparent;
+    }
+
+    .focus-placeholder:focus::placeholder {
+        color: #888;
+    }
+
+    .button-row {
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 14px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        background-color: #007bff;
+        color: #ffffff;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+
+    .small-text {
+        margin-top: 12px;
+        font-size: 12px;
+        color: #666666;
+        text-align: center;
+    }
+
+    .confirm-modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 999;
+    }
+
+    .confirm-content {
+        background: #fff;
+        padding: 20px 24px;
+        border-radius: 6px;
+        max-width: 400px;
+        width: 90%;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .confirm-summary {
+        max-height: 250px;
+        overflow-y: auto;
+        margin-bottom: 16px;
+        font-size: 14px;
+    }
+
+    .confirm-summary p {
+        margin: 4px 0;
+    }
+
+    .confirm-buttons {
+        text-align: right;
+    }
+
+    .confirm-buttons button {
+        margin-left: 8px;
+    }
+
+    /* Scrambled keyboard styles */
+    .scrambled-keyboard {
+        position: absolute;
+        z-index: 1000;
+        background: #ffffff;
+        border: 1px solid #cccccc;
+        padding: 8px;
+        border-radius: 6px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        /* REMOVE these: they make outer container a grid */
+        /* display: grid; */
+        /* grid-template-columns: repeat(10, 36px); */
+        /* gap: 6px; */
+        user-select: none;
+        display: none;
+    }
+
+    .scrambled-keyboard button {
+        height: 34px;
+        border: 1px solid #ddd;
+        background: #fafafa;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        padding: 0 6px;
+        color: #222;
+        font-weight: 600;
+    }
+
+    .scrambled-keyboard button:active {
+        background: #e6e6e6;
+    }
+
+    .scrambled-keyboard .wide {
+        grid-column: span 2;
+    }
+
+    .type-scrambled-keyboard {
+        caret-color: auto;
+    }

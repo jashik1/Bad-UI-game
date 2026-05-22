@@ -1,0 +1,1266 @@
+<style>
+    body {
+        background-color: #f5f5f5;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 400px;
+        margin: 60px auto;
+        background-color: #ffffff;
+        padding: 24px 32px;
+        border-radius: 6px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+        margin-top: 0;
+        margin-bottom: 20px;
+        font-size: 24px;
+        text-align: center;
+        color: #333333;
+    }
+
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 14px;
+        color: #333333;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+        width: 100%;
+        padding: 8px 10px;
+        font-size: 14px;
+        border: 1px solid #cccccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+        border-color: #007bff;
+        outline: none;
+    }
+
+    .focus-placeholder::placeholder {
+        color: transparent;
+    }
+
+    .focus-placeholder:focus::placeholder {
+        color: #888;
+    }
+
+    .button-row {
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 14px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        background-color: #007bff;
+        color: #ffffff;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+
+    .small-text {
+        margin-top: 12px;
+        font-size: 12px;
+        color: #666666;
+        text-align: center;
+    }
+
+    .confirm-modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 999;
+    }
+
+    .confirm-content {
+        background: #fff;
+        padding: 20px 24px;
+        border-radius: 6px;
+        max-width: 400px;
+        width: 90%;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .confirm-summary {
+        max-height: 250px;
+        overflow-y: auto;
+        margin-bottom: 16px;
+        font-size: 14px;
+    }
+
+    .confirm-summary p {
+        margin: 4px 0;
+    }
+
+    .confirm-buttons {
+        text-align: right;
+    }
+
+    .confirm-buttons button {
+        margin-left: 8px;
+    }
+
+    /* Scrambled keyboard styles */
+    .scrambled-keyboard {
+        position: absolute;
+        z-index: 1000;
+        background: #ffffff;
+        border: 1px solid #cccccc;
+        padding: 8px;
+        border-radius: 6px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        /* REMOVE these: they make outer container a grid */
+        /* display: grid; */
+        /* grid-template-columns: repeat(10, 36px); */
+        /* gap: 6px; */
+        user-select: none;
+        display: none;
+    }
+
+    .scrambled-keyboard button {
+        height: 34px;
+        border: 1px solid #ddd;
+        background: #fafafa;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        padding: 0 6px;
+        color: #222;
+        font-weight: 600;
+    }
+
+    .scrambled-keyboard button:active {
+        background: #e6e6e6;
+    }
+
+    .scrambled-keyboard .wide {
+        grid-column: span 2;
+    }
+
+    .type-scrambled-keyboard {
+        caret-color: auto;
+    }
+</style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Register</h1>
+
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input id="firstName" name="first name" type="text" class="focus-placeholder game-field"
+                    placeholder="Enter your first name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input id="lastName" name="last name" type="text" class="focus-placeholder game-field"
+                    placeholder="Enter your last name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" class="focus-placeholder game-field"
+                    placeholder="Enter your username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="text" class="focus-placeholder game-field"
+                    placeholder="example@mail.com">
+            </div>
+
+            <div class="form-group">
+                <label for="recoveryEmail">Recovery Email</label>
+                <input id="recoveryEmail" name="recovery email" type="text" class="focus-placeholder game-field"
+                    placeholder="example@mail.com">
+            </div>
+
+            <div class="form-group">
+                <label for="phoneNumber">Phone Number</label>
+                <input id="phoneNumber" name="phoneNumber" type="text" class="focus-placeholder game-field"
+                    placeholder="Type in words (etc. one, two, ...)" required>
+            </div>
+
+            <div class="form-group">
+                <label for="gender">Gender</label>
+                <input id="gender" name="gender" type="text" class="focus-placeholder game-field"
+                    placeholder="Enter your gender" required>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Address</label>
+                <input id="address" name="address" type="text" class="focus-placeholder game-field"
+                    placeholder="Find your address on the map" required>
+
+                <!-- Map wrapper is hidden until mapZoom is assigned -->
+                <div id="address-map-wrapper" style="display:none; margin-top:8px;">
+                    <div id="map" style="width:100%; height:250px;"></div>
+                    <div style="font-size: 12px; color:#555; margin-top:4px;">
+                        Zoom/click the map to find your place, then type the address.
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input id="age" name="age" type="text" class="focus-placeholder game-field"
+                    placeholder="Spin the roulette to enter your age" required>
+                <div id="age-slot-machine" class="slot-machine" style="display: none;">
+                    <div class="slot-display">
+                        <span class="slot-digit" id="slot-d1">0</span>
+                        <span class="slot-digit" id="slot-d2">0</span>
+                    </div>
+                    <button type="button" id="slot-spin">SPIN</button>
+                    <div class="slot-message" id="slot-message">Spin to get your age</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" class="focus-placeholder game-field"
+                    placeholder="Enter your password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword1">Confirm Password</label>
+                <input id="confirmPassword1" name="confirmPassword1" type="password"
+                    class="focus-placeholder game-field" placeholder="Confirm your password" >
+                <div class="confirm-error" id="confirmPassword1-error"
+                    style="color: #d32f2f; font-size: 12px; margin-top: 4px; display: none;"></div>
+            </div>
+
+            <div id="confirmPassword2-group" class="form-group" style="display: none;">
+                <label for="confirmPassword2">Confirm Password Again (2/9)</label>
+                <input id="confirmPassword2" name="confirmPassword2" type="password"
+                    class="focus-placeholder game-field" placeholder="Confirm your password again" >
+                <div class="confirm-error" id="confirmPassword2-error"
+                    style="color: #d32f2f; font-size: 12px; margin-top: 4px; display: none;"></div>
+            </div>
+
+            <div id="confirmPassword3-group" class="form-group" style="display: none;">
+                <label for="confirmPassword3">Confirm Password Again (3/9)</label>
+                <input id="confirmPassword3" name="confirmPassword3" type="password"
+                    class="focus-placeholder game-field" placeholder="Confirm your password again" >
+                <div class="confirm-error" id="confirmPassword3-error"
+                    style="color: #d32f2f; font-size: 12px; margin-top: 4px; display: none;"></div>
+            </div>
+
+            <div id="confirmPassword4-group" class="form-group" style="display: none;">
+                <label for="confirmPassword4">Confirm Password Again (4/9)</label>
+                <input id="confirmPassword4" name="confirmPassword4" type="password"
+                    class="focus-placeholder game-field" placeholder="Confirm your password again" >
+                <div class="confirm-error" id="confirmPassword4-error"
+                    style="color: #d32f2f; font-size: 12px; margin-top: 4px; display: none;"></div>
+            </div>
+
+            <div id="confirmPassword5-group" class="form-group" style="display: none;">
+                <label for="confirmPassword5">Confirm Password Again (5/9)</label>
+                <input id="confirmPassword5" name="confirmPassword5" type="password"
+                    class="focus-placeholder game-field" placeholder="Confirm your password again" >
+                <div class="confirm-error" id="confirmPassword5-error"
+                    style="color: #d32f2f; font-size: 12px; margin-top: 4px; display: none;"></div>
+            </div>
+
+            <div id="confirmPassword6-group" class="form-group" style="display: none;">
+                <label for="confirmPassword6">Confirm Password Again (6/9)</label>
+                <input id="confirmPassword6" name="confirmPassword6" type="password"
+                    class="focus-placeholder game-field" placeholder="Confirm your password again" >
+                <div class="confirm-error" id="confirmPassword6-error"
+                    style="color: #d32f2f; font-size: 12px; margin-top: 4px; display: none;"></div>
+            </div>
+
+            <div id="confirmPassword7-group" class="form-group" style="display: none;">
+                <label for="confirmPassword7">Confirm Password Again (7/9)</label>
+                <input id="confirmPassword7" name="confirmPassword7" type="password"
+                    class="focus-placeholder game-field" placeholder="Confirm your password again" >
+                <div class="confirm-error" id="confirmPassword7-error"
+                    style="color: #d32f2f; font-size: 12px; margin-top: 4px; display: none;"></div>
+            </div>
+
+            <div id="confirmPassword8-group" class="form-group" style="display: none;">
+                <label for="confirmPassword8">Confirm Password Again (8/9)</label>
+                <input id="confirmPassword8" name="confirmPassword8" type="password"
+                    class="focus-placeholder game-field" placeholder="Confirm your password again" >
+                <div class="confirm-error" id="confirmPassword8-error"
+                    style="color: #d32f2f; font-size: 12px; margin-top: 4px; display: none;"></div>
+            </div>
+
+            <div id="confirmPassword9-group" class="form-group" style="display: none;">
+                <label for="confirmPassword9">Confirm Password Again (9/9)</label>
+                <input id="confirmPassword9" name="confirmPassword9" type="password"
+                    class="focus-placeholder game-field" placeholder="Final confirmation - you're almost there!"
+                    >
+                <div class="confirm-error" id="confirmPassword9-error"
+                    style="color: #d32f2f; font-size: 12px; margin-top: 4px; display: none;"></div>
+            </div>
+
+            <div class="button-row">
+                <button type="submit">Continue</button>
+            </div>
+
+            <div class="small-text">
+                By registering, you agree to… whatever this is.
+            </div>
+        </form>
+        <div id="confirmModal" class="confirm-modal" style="display: none;">
+            <div class="confirm-content">
+                <h2>Confirm your details</h2>
+                <div id="confirmSummary" class="confirm-summary"></div>
+                <div class="confirm-buttons">
+                    <button type="button" id="confirmBack">Go Back and Edit</button>
+                    <button type="button" id="confirmSubmit">Confirm & Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let map;
+        let marker;
+        let geocoder;
+
+        function initMap() {
+            const mapDiv = document.getElementById("map");
+            if (!mapDiv) return; // in case the map div doesn't exist
+
+            map = new google.maps.Map(mapDiv, {
+                zoom: 4,
+                center: { lat: 48.8566, lng: 2.3522 }, // Paris as example
+                mapTypeControl: false,
+            });
+
+            geocoder = new google.maps.Geocoder();
+            marker = new google.maps.Marker({ map });
+
+            map.addListener("click", (e) => {
+                setMarker(e.latLng);
+                const addressInput = document.getElementById('address');
+                if (!addressInput) return;
+
+                // Option A: just lat,lng
+                // const lat = e.latLng.lat().toFixed(6);
+                // const lng = e.latLng.lng().toFixed(6);
+                // addressInput.value = `${lat}, ${lng}`;
+
+                // Option B: reverse geocode to human address
+                reverseGeocode(e.latLng, (formatted) => {
+                    addressInput.value = formatted;
+                });
+            });
+
+        }
+
+        function setMarker(latLng) {
+        }
+
+        function reverseGeocode(latLng, callback) {
+            if (!geocoder) return;
+            geocoder
+                .geocode({ location: latLng })
+                .then((result) => {
+                    const { results } = result;
+                    if (!results[0]) return;
+                    const formatted = results[0].formatted_address;
+                    callback(formatted);
+                })
+                .catch((e) => {
+                    console.error("Reverse geocode failed:", e);
+                });
+        }
+
+        // Optional: geocode an address string from the input
+        function geocodeAddress(address) {
+            if (!geocoder) return;
+            geocoder
+                .geocode({ address })
+                .then((result) => {
+                    const { results } = result;
+                    if (!results[0]) return;
+                    map.setCenter(results[0].geometry.location);
+                    setMarker(results[0].geometry.location);
+                })
+                .catch((e) => {
+                    console.error("Geocode failed:", e);
+                });
+        }
+
+        // expose to global for callback
+        window.initMap = initMap;
+
+        // scrambled keyboard
+        // ---------- SCRAMBLED KEYBOARD (GLOBAL) ----------
+        // ---------- SCRAMBLED KEYBOARD (GLOBAL) ----------
+        const keyAmount = 20;
+        (function () {
+            const chars = [
+                'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
+                '0', '1', '2', '3', '4', '5', '6', '7', '8', '9',
+                '@', '. ', ',', ';', '\'', '"', '/', '\\', '-', '_', '+', '=', '?', '!', '#', '$', '%', '&', '*', '(', ')',
+                'č', 'š', 'ž', 'ý', 'ě'
+            ];
+
+            const keyboardEl = document.createElement('div');
+            keyboardEl.id = 'scrambled-keyboard';
+            keyboardEl.className = 'scrambled-keyboard';
+            keyboardEl.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(keyboardEl);
+
+            // prevent keyboard from stealing focus
+            keyboardEl.addEventListener('pointerdown', e => e.preventDefault());
+
+            function shuffle(arr) {
+                for (let i = arr.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [arr[i], arr[j]] = [arr[j], arr[i]];
+                }
+                return arr;
+            }
+
+            // pick n distinct random characters (no duplicates)
+            function sampleWithoutReplacement(arr, n) {
+                const copy = arr.slice();
+                shuffle(copy);
+                return copy.slice(0, Math.min(n, copy.length));
+            }
+
+            function buildLayout() {
+                keyboardEl.innerHTML = '';
+
+                // mainRow: grid of 10 random characters
+                const mainRow = document.createElement('div');
+                mainRow.style.display = 'grid';
+                mainRow.style.gridTemplateColumns = 'repeat(10, 36px)';
+                mainRow.style.gap = '6px';
+                mainRow.style.marginBottom = '6px';
+
+                // controlRow: single row of control buttons
+                const controlRow = document.createElement('div');
+                controlRow.style.display = 'grid';
+                controlRow.style.gridTemplateColumns = 'repeat(5, auto)';
+                controlRow.style.gap = '6px';
+
+                const layout = sampleWithoutReplacement(chars, keyAmount);
+                layout.forEach(k => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.textContent = k;
+                    b.dataset.key = k;
+                    mainRow.appendChild(b);
+                });
+
+                ['Backspace', 'Space', 'Clear', 'Shuffle', 'Close'].forEach(label => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.textContent = label;
+                    b.dataset.key = label;
+                    controlRow.appendChild(b);
+                });
+
+                keyboardEl.appendChild(mainRow);
+                keyboardEl.appendChild(controlRow);
+            }
+
+            let activeInput = null;
+
+            function showFor(input) {
+                activeInput = input;
+                keyboardEl.style.display = 'block'; // not 'grid'
+                const rect = input.getBoundingClientRect();
+                const left = window.scrollX + rect.left;
+                const top = window.scrollY + rect.bottom + 8;
+                keyboardEl.style.left = left + 'px';
+                keyboardEl.style.top = top + 'px';
+                keyboardEl.setAttribute('aria-hidden', 'false');
+            }
+
+            function hide() {
+                keyboardEl.style.display = 'none';
+                keyboardEl.setAttribute('aria-hidden', 'true');
+                activeInput = null;
+            }
+
+            // Button handling
+            keyboardEl.addEventListener('pointerup', (ev) => {
+                const btn = ev.target.closest('button');
+                if (!btn) return;
+
+                if (!activeInput) {
+                    const ae = document.activeElement;
+                    if (ae && ae.classList && ae.classList.contains('type-scrambled-keyboard')) {
+                        activeInput = ae;
+                    } else {
+                        const any = document.querySelector('.type-scrambled-keyboard');
+                        if (any) activeInput = any; else return;
+                    }
+                }
+
+                const key = btn.dataset.key;
+
+                if (key === 'Shuffle') { buildLayout(); return; }
+                if (key === 'Close') { hide(); activeInput?.focus(); return; }
+                if (key === 'Clear') { activeInput.value = ''; activeInput?.focus(); return; }
+
+                activeInput.focus();
+
+                const supportsSelection =
+                    typeof activeInput.selectionStart === 'number' &&
+                    typeof activeInput.selectionEnd === 'number' &&
+                    typeof activeInput.setSelectionRange === 'function';
+
+                const start = supportsSelection ? activeInput.selectionStart : activeInput.value.length;
+                const end = supportsSelection ? activeInput.selectionEnd : start;
+
+                if (key === 'Backspace') {
+                    if (supportsSelection) {
+                        if (start !== end) {
+                            try { activeInput.setRangeText('', start, end, 'end'); }
+                            catch {
+                                activeInput.value = activeInput.value.slice(0, start) + activeInput.value.slice(end);
+                            }
+                            try { activeInput.setSelectionRange(start, start); } catch { }
+                        } else if (start > 0) {
+                            try { activeInput.setRangeText('', start - 1, end, 'end'); }
+                            catch {
+                                activeInput.value = activeInput.value.slice(0, start - 1) + activeInput.value.slice(end);
+                            }
+                            try { activeInput.setSelectionRange(start - 1, start - 1); } catch { }
+                        }
+                    } else {
+                        activeInput.value = activeInput.value.slice(0, -1);
+                    }
+                    activeInput.focus();
+                    return;
+                }
+
+                const ch = (key === 'Space') ? ' ' : key;
+
+                if (supportsSelection && typeof activeInput.setRangeText === 'function') {
+                    try {
+                        activeInput.setRangeText(ch, start, end, 'end');
+                        const newPos = typeof activeInput.selectionStart === 'number'
+                            ? activeInput.selectionStart
+                            : start + ch.length;
+                        try { activeInput.setSelectionRange(newPos, newPos); } catch { }
+                    } catch {
+                        const before = activeInput.value.slice(0, start);
+                        const after = activeInput.value.slice(end);
+                        activeInput.value = before + ch + after;
+                        try {
+                            const pos = before.length + ch.length;
+                            activeInput.setSelectionRange(pos, pos);
+                        } catch { }
+                    }
+                } else {
+                    activeInput.value = activeInput.value + ch;
+                    try {
+                        const len = activeInput.value.length;
+                        activeInput.setSelectionRange(len, len);
+                    } catch { }
+                }
+
+                activeInput.focus();
+            });
+
+            // Hide when clicking outside
+            document.addEventListener('pointerdown', (ev) => {
+                const tgt = ev.target;
+                const isInsideKeyboard = keyboardEl.contains(tgt);
+                const isScrambledInput = tgt && tgt.closest && tgt.closest('.type-scrambled-keyboard');
+                if (activeInput && !isInsideKeyboard && !isScrambledInput) {
+                    hide();
+                }
+            });
+
+            function attachToInput(input) {
+                input.classList.add('type-scrambled-keyboard');
+
+                input.addEventListener('pointerdown', function () {
+                    activeInput = input;
+                    buildLayout();
+                    showFor(input);
+                });
+
+                input.addEventListener('focus', function () {
+                    activeInput = input;
+                    buildLayout();
+                    showFor(input);
+                });
+
+                input.addEventListener('keydown', function (e) {
+                    const allowed = ['Backspace', 'Tab', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Delete', 'Home', 'End'];
+                    if (allowed.includes(e.key)) return;
+                    if (e.ctrlKey || e.metaKey || e.altKey) return;
+                    if (e.key.length === 1) e.preventDefault();
+                });
+
+                input.addEventListener('paste', function (e) { e.preventDefault(); });
+            }
+
+            window.scrambledKeyboardAttach = attachToInput;
+            buildLayout();
+        })();
+
+        // Morse code mapping (international)
+        const morse_map = {
+            'a': '.-',   'b': '-...', 'c': '-.-.', 'd': '-..',
+            'e': '.',    'f': '..-.', 'g': '--.',  'h': '....',
+            'i': '..',   'j': '.---', 'k': '-.-',  'l': '.-..',
+            'm': '--',   'n': '-.',   'o': '---',  'p': '.--.',
+            'q': '--.-', 'r': '.-.',  's': '...',  't': '-',
+            'u': '..-',  'v': '...-', 'w': '.--',  'x': '-..-',
+            'y': '-.--', 'z': '--..',
+            '0': '-----', '1': '.----', '2': '..---', '3': '...--',
+            '4': '....-', '5': '.....', '6': '-....', '7': '--...',
+            '8': '---..', '9': '----.', '@': '.--.-.', '.': '.-.-.-'
+        };
+
+        // Inverse map: morse → letter
+        const morse_reverse = {};
+        Object.keys(morse_map).forEach(ch => {
+            morse_reverse[morse_map[ch]] = ch;
+        });
+
+        // Decode Morse where letters are separated by spaces, words by " / " or "   "
+        function morseToText(morseStr) {
+            morseStr = morseStr.trim();
+            if (!morseStr) return '';
+
+            // Support:
+            // - ".... . .-.. .-.. ---"           (letters separated by space)
+            // - ".... . .-.. .-.. --- / .--"     (words separated by /)
+            // - "....   .-.-   ..."             (words by 3+ spaces)
+            const words = morseStr.split(/\s{2,}|\s*\/\s*/); // split on 2+ spaces or "/"
+            const decodedWords = [];
+
+            for (const word of words) {
+                const letters = word.split(/\s+/);
+                let decodedWord = '';
+
+                for (const letterCode of letters) {
+                    const ch = morse_reverse[letterCode];
+                    if (!ch) {
+                        // unknown morse sequence, keep a question mark
+                        decodedWord += '?';
+                    } else {
+                        decodedWord += ch;
+                    }
+                }
+
+                decodedWords.push(decodedWord);
+            }
+
+            return decodedWords.join(' ');
+        }
+
+        //Binary to text converter
+
+        function binaryToText(binaryStr) {
+            binaryStr = binaryStr.trim();
+            if (!binaryStr) return '';
+            let chunks = [];
+            if (binaryStr.includes(' ')) {
+                chunks = binaryStr.split(/\s+/);
+            } else {
+                for (let i = 0; i < binaryStr.length; i += 8) {
+                    chunks.push(binaryStr.slice(i, i + 8));
+                }
+            }
+            let result = '';
+            for (const chunk of chunks) {
+                if (chunk.length !== 8 || /[^01]/.test(chunk)) continue;
+                const code = parseInt(chunk, 2);
+                result += String.fromCharCode(code);
+            }
+            return result;
+        }
+        //Words to digits converter
+        function wordsToDigits(value) {
+            const map = {
+                zero: '0',
+                one: '1',
+                two: '2',
+                three: '3',
+                four: '4',
+                five: '5',
+                six: '6',
+                seven: '7',
+                eight: '8',
+                nine: '9'
+            };
+
+            const trimmed = value.trim();
+            if (!trimmed) return '';
+
+            const parts = trimmed.split(/\s+/);
+            let out = '';
+
+            for (const word of parts) {
+                const d = map[word];
+                if (d === undefined) {
+                    return value; // fallback: if something is wrong, keep original
+                }
+                out += d;
+            }
+
+            return out;
+        }
+
+        // Numbers by words validation
+        function isNumbersByWordsValid(value) {
+            const allowed = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+
+            const trimmed = value.trim();
+            if (!trimmed) return false; // must not be empty
+
+            const parts = trimmed.split(/\s+/); // split by spaces
+            return parts.every(word => allowed.includes(word));
+        }
+        // Email validation
+        function isValidEmail(value) {
+            value = value.trim();
+            if (!value) return false;
+
+            // No spaces allowed
+            if (/\s/.test(value)) return false;
+
+            const atIndex = value.indexOf('@');
+            if (atIndex <= 0) return false; // no @, or nothing before it
+
+            const local = value.slice(0, atIndex);
+            const domain = value.slice(atIndex + 1);
+
+            if (!local || !domain) return false;
+
+            // Local part: allow letters, digits, dot, underscore, plus, hyphen
+            // (you can tighten this if you want)
+            if (!/^[A-Za-z0-9._+-]+$/.test(local)) return false;
+
+            // Domain must contain at least one dot
+            const lastDot = domain.lastIndexOf('.');
+            if (lastDot <= 0 || lastDot === domain.length - 1) {
+                // no dot, or dot at start, or dot at end
+                return false;
+            }
+
+            const domainName = domain.slice(0, lastDot); // e.g. "example.co"
+            const tld = domain.slice(lastDot + 1);       // e.g. "uk", "com"
+
+            if (!domainName || !tld) return false;
+
+            // Domain name part: letters, digits, hyphen, but not starting/ending with hyphen
+            // and no consecutive dots/hyphens
+            if (!/^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*$/.test(domainName)) return false;
+            if (domainName.startsWith('-') || domainName.endsWith('-')) return false;
+
+            // TLD: letters only, 2+ chars (e.g. "com", "net", "cz")
+            if (!/^[A-Za-z]{2,}$/.test(tld)) return false;
+
+            return true;
+            }
+
+        const form = document.getElementById("registerForm");
+        const modal = document.getElementById("confirmModal");
+        const summaryDiv = document.getElementById("confirmSummary");
+        const confirmBackBtn = document.getElementById("confirmBack");
+        const confirmSubmitBtn = document.getElementById("confirmSubmit");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            // 1) Build a "decoded" view of the form without changing the inputs
+            //    - For binaryCode fields: decode 0/1 to text
+            //    - For others: use input.value as-is
+            const decodedValues = {};
+            Object.keys(gameFields).forEach(fieldId => {
+                const input = gameFields[fieldId];
+                const type = assignedTypes[fieldId];
+                if (!input) return;
+
+                const raw = input.value; // what the user actually sees
+
+                if (type && type.key === 'binaryCode') {
+                    decodedValues[fieldId] = binaryToText(raw);
+                } else if (type && type.key === 'morseCode') {
+                    decodedValues[fieldId] = morseToText(raw);
+                } else {
+                    decodedValues[fieldId] = raw;
+                }
+            });
+
+            // 2) Validate numbersByWords fields on the RAW text (what the user typed)
+            let numbersByWordsError = null;
+            Object.keys(gameFields).forEach(fieldId => {
+                const input = gameFields[fieldId];
+                const type = assignedTypes[fieldId];
+                if (!input || !type) return;
+
+                if (type.key === 'numbersByWords') {
+                    if (!isNumbersByWordsValid(input.value)) {
+                        const label = document.querySelector(`label[for="${input.id}"]`);
+                        const labelText = label ? label.textContent : fieldId;
+                        numbersByWordsError = `Field "${labelText}" must contain only lowercase number words (zero–nine).`;
+                    }
+                }
+            });
+
+            if (numbersByWordsError) {
+                alert(numbersByWordsError);
+                return; // leave everything as typed
+            }
+
+            // 3) Build another view with "converted" values for nice display:
+            //    - numbersByWords: convert "one two" -> "12"
+            //    - others: use decodedValues
+            const finalDisplayValues = {};
+            Object.keys(gameFields).forEach(fieldId => {
+                const input = gameFields[fieldId];
+                const type = assignedTypes[fieldId];
+                if (!input) return;
+
+                const decoded = decodedValues[fieldId];
+
+                if (type && type.key === 'numbersByWords') {
+                    finalDisplayValues[fieldId] = wordsToDigits(input.value);
+                } else {
+                    finalDisplayValues[fieldId] = decoded;
+                }
+            });
+
+            // 4) Validate name fields, allow only letters and spaces
+            const nameFields = ['firstName', 'lastName'];
+            for (const fieldId of nameFields) {
+                const input = gameFields[fieldId];
+                if (!input) continue;
+
+                const value = (finalDisplayValues[fieldId] || '').trim();
+                const label = document.querySelector(`label[for="${input.id}"]`);
+                const labelText = label ? label.textContent : fieldId;
+
+                if (!value) {
+                    alert(`Your ${labelText} cannot be empty.`);
+                    return;
+                }
+
+                // Allow letters and spaces only
+                if (!/^[A-Za-z ]+$/.test(value)) {
+                    alert(`Your ${labelText} contains invalid characters.`);
+                    return;
+                }
+            }
+                // 5) Validate age and phoneNumber: after decoding/conversion they must be digits only
+                const numericFields = ['age', 'phoneNumber'];
+
+                for (const fieldId of numericFields) {
+                    const input = gameFields[fieldId];
+                    if (!input) continue;
+
+                    // Use the final display value for validation
+                    const value = (finalDisplayValues[fieldId] || '').trim();
+                    const label = document.querySelector(`label[for="${input.id}"]`);
+                    const labelText = label ? label.textContent : fieldId;
+
+                    if (!value) {
+                        alert(`Your ${labelText} cannot be empty.`);
+                        return;
+                    }
+
+                    if (!/^\d+$/.test(value)) {
+                        alert(`Your ${labelText} must be a number.`);
+                        return;
+                    }
+
+                    if (fieldId === 'phoneNumber' && value.length !== 9) {
+                    alert(`Your Phone Number isn't valid.`);
+                    return;
+                    }
+                }
+
+            // 6) Validate emails using decoded values (binary emails become text here)
+            const emailFields = ['email', 'recoveryEmail'];
+            for (const fieldId of emailFields) {
+                const input = gameFields[fieldId];
+                if (!input) continue;
+
+                const value = (decodedValues[fieldId] || '').trim();
+                const label = document.querySelector(`label[for="${input.id}"]`);
+                const labelText = label ? label.textContent : 'email';
+
+                if (!value) {
+                    alert(`Your ${labelText} cannot be empty.`);
+                    return;
+                }
+
+                if (!isValidEmail(value)) {
+                    alert(`Your ${labelText} isn't valid.`);
+                    return;
+                }
+            }
+
+            // 7) All validation passed; build summary using finalDisplayValues
+            let html = '';
+            Object.keys(gameFields).forEach(fieldId => {
+                const input = gameFields[fieldId];
+                if (!input) return;
+                const label = document.querySelector(`label[for="${input.id}"]`);
+                const labelText = label ? label.textContent : fieldId;
+                const displayValue = finalDisplayValues[fieldId] ?? input.value;
+                html += `<p><strong>${labelText}:</strong> ${displayValue}</p>`;
+            });
+
+            summaryDiv.innerHTML = html;
+            modal.style.display = 'flex';
+        });
+
+        // Back button: close popup and allow editing
+        confirmBackBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        // Confirm button: final submit (you can replace alert with real submit logic)
+        confirmSubmitBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+            // Here you could send data to a server. For now:
+            alert('Form finally submitted!');
+            // You could also reset:
+            // form.reset();
+        });
+
+        const gameFields = {
+            firstName: document.getElementById('firstName'),
+            lastName: document.getElementById('lastName'),
+            username: document.getElementById('username'),
+            gender: document.getElementById('gender'),
+            age: document.getElementById('age'),
+            email: document.getElementById('email'),
+            address: document.getElementById('address'),
+            recoveryEmail: document.getElementById('recoveryEmail'),
+            phoneNumber: document.getElementById('phoneNumber'),
+            password: document.getElementById('password'),
+            confirmPassword: document.getElementById('confirmPassword')
+            // ^^ deprecated, we have confirmPassword1–9 now
+        };
+        const confirmPasswordInputs = {
+            1: document.getElementById('confirmPassword1'),
+            2: document.getElementById('confirmPassword2'),
+            3: document.getElementById('confirmPassword3'),
+            4: document.getElementById('confirmPassword4'),
+            5: document.getElementById('confirmPassword5'),
+            6: document.getElementById('confirmPassword6'),
+            7: document.getElementById('confirmPassword7'),
+            8: document.getElementById('confirmPassword8'),
+            9: document.getElementById('confirmPassword9')
+        };
+        //TODO: confirmppassword segment handling, configuring the 
+
+        const fieldTypes = [
+            // 1. Throwing ball
+            {
+                key: 'throwingBall',
+                allowedOn: ['age', 'phone'],
+                placeholder: 'Hold and release to land the ball on the correct value',
+                cssClass: 'type-throwing-ball'
+            },
+
+            // 2. Gambling (roulette/slots) — only for age
+            {
+                key: 'gambling',
+                allowedOn: ['age'],
+                placeholder: 'Spin to get your age',
+                cssClass: 'type-gambling'
+            },
+
+            // 3. Address via Google Maps zoom
+            {
+                key: 'mapZoom',
+                allowedOn: ['address'],
+                placeholder: 'Zoom the map all the way to your house',
+                cssClass: 'type-map-zoom'
+            },
+
+            // 4. Display keyboard (on-screen, scrambled alphabet)
+            {
+                key: 'scrambledKeyboard',
+                allowedOn: ['username', 'firstName', 'lastName', 'gender', 'password', 'confirmPassword', 'email', 'recoveryEmail', 'age', 'phoneNumber'],
+                placeholder: 'Type using the on-screen scrambled keyboard',
+                cssClass: 'type-scrambled-keyboard'
+            },
+
+            // 5. Morse code input
+            {
+                key: 'morseCode',
+                allowedOn: ['username', 'firstName', 'lastName', 'gender', 'address', 'phoneNumber', 'email', 'recoveryEmail', 'age'],
+                placeholder: 'Enter text using Morse code',
+                cssClass: 'type-morse-code'
+            },
+
+            // 6. Binary code (only 0 and 1)
+            {
+                key: 'binaryCode',
+                allowedOn: ['username', 'firstName', 'lastName', 'gender', 'password', 'phoneNumber', 'email', 'recoveryEmail', 'age'],
+                placeholder: 'Use only 0 and 1',
+                cssClass: 'type-binary-code'
+            },
+
+            // 7. Old phone keypad typing (multi-press)
+            {
+                key: 'oldPhoneKeypad',
+                allowedOn: ['username', 'firstName', 'lastName', 'gender', 'address'],
+                placeholder: 'Use the old phone keypad to type (1 = abc, 2 = def, ...)',
+                cssClass: 'type-old-phone-keypad'
+            },
+
+            // 8. Numbers by words (zero–nine only)
+            {
+                key: 'numbersByWords',
+                allowedOn: ['phoneNumber', 'age'],
+                placeholder: 'Write numbers as words (zero to nine)',
+                cssClass: 'type-numbers-by-words'
+            }
+        ];
+
+        const assignedTypes = {};
+
+        // Minimal random assignment (no validation logic yet)
+        function assignRandomTypes() {
+            Object.keys(gameFields).forEach(fieldId => {
+                const input = gameFields[fieldId];
+                if (!input) return;
+
+                // Find all types allowed on this field
+                const possibleTypes = fieldTypes.filter(t => t.allowedOn.includes(fieldId));
+                if (possibleTypes.length === 0) {
+                    return; // no mini-game for this field
+                }
+
+                // Pick one at random
+                const randomIndex = Math.floor(Math.random() * possibleTypes.length);
+                const chosenType = possibleTypes[randomIndex];
+
+                // Save assignment
+                assignedTypes[fieldId] = chosenType;
+
+                // Apply placeholder and CSS class
+                input.placeholder = chosenType.placeholder;
+                input.classList.add(chosenType.cssClass);
+
+                // Scrambled keyboard
+                if (chosenType.key === 'scrambledKeyboard') {
+                    if (window.scrambledKeyboardAttach) {
+                        window.scrambledKeyboardAttach(input);
+                    }
+                }
+
+                // Morse code
+                if (chosenType.key === 'morseCode') {
+                    input.addEventListener('keydown', function (e) {
+                        // allow navigation and control keys
+                        const allowedCtrl = ['Backspace', 'Tab', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Delete', 'Home', 'End'];
+                        if (allowedCtrl.includes(e.key)) return;
+                        if (e.ctrlKey || e.metaKey || e.altKey) return; // allow shortcuts
+
+                        // allow dot, dash, space
+                        if (e.key === '.' || e.key === '-' || e.key === ' ') {
+                            return;
+                        }
+
+                        // block everything else
+                        e.preventDefault();
+                    });
+
+                    // prevent paste of random text (optional evil)
+                    input.addEventListener('paste', function (e) {
+                        e.preventDefault();
+                    });
+                }
+
+                // Gambling
+                if (fieldId === 'age' && chosenType.key === 'gambling') {
+                    const slotMachine = document.getElementById('age-slot-machine');
+                    const d1 = document.getElementById('slot-d1');
+                    const d2 = document.getElementById('slot-d2');
+                    const spinBtn = document.getElementById('slot-spin');
+                    const msg = document.getElementById('slot-message');
+
+                    slotMachine.style.display = 'block';
+                    input.readOnly = true;
+
+                    spinBtn.addEventListener('click', () => {
+                        const startTime = Date.now();
+                        const duration = 1000;
+
+                        const interval = setInterval(() => {
+                            const elapsed = Date.now() - startTime;
+
+                            d1.textContent = Math.floor(Math.random() * 10);
+                            d2.textContent = Math.floor(Math.random() * 10);
+                            if (elapsed >= duration) {
+                                clearInterval(interval);
+
+
+                                const finalAge = Math.floor((Math.random() * (99)) + 1);
+                                const ageStr = String(finalAge).padStart(2, '0'); // e.g. 7 -> "07"
+
+                                // Show final digits
+                                d1.textContent = ageStr[0];
+                                d2.textContent = ageStr[1];
+
+                                // Put the value into the age input
+                                input.value = finalAge;
+
+                                msg.textContent = 'Your age is ' + finalAge + '. Click again to re-spin.';
+                            }
+                        }, 80);
+                    });
+                }
+
+                if (fieldId === 'address' && chosenType.key === 'mapZoom') {
+                    const mapWrapper = document.getElementById('address-map-wrapper');
+                    mapWrapper.style.display = 'block';
+
+                    // Optional: make typing impossible so they must use the map
+                    // input.readOnly = true;
+
+                    // Optional: when they change text, update map via geocode
+                    input.addEventListener('change', () => {
+                        if (input.value.trim()) {
+                            geocodeAddress(input.value.trim());
+                        }
+                    });
+                }
+
+                // old phone keypad
+                if (chosenType.key === 'oldPhoneKeypad') {
+                    (function () {
+                        const map = {
+                            '2': ['a', 'b', 'c'],
+                            '3': ['d', 'e', 'f'],
+                            '4': ['g', 'h', 'i'],
+                            '5': ['j', 'k', 'l'],
+                            '6': ['m', 'n', 'o'],
+                            '7': ['p', 'q', 'r', 's'],
+                            '8': ['t', 'u', 'v'],
+                            '9': ['w', 'x', 'y', 'z'],
+                            '0': [' ']
+                        };
+
+                        let lastKey = null;
+                        let lastTime = 0;
+                        let pressIndex = 0;
+                        const timeout = 800; // ms to wait before starting a new letter
+
+                        input.addEventListener('keydown', function (e) {
+                            // allow navigation and control keys
+                            if (['Backspace', 'Tab', 'Enter', 'ArrowLeft', 'ArrowRight', 'Delete'].includes(e.key)) {
+                                return;
+                            }
+
+                            // only handle numeric keys that are part of the old-phone mapping
+                            if (!map[e.key]) {
+                                // block other printable keys (letters, symbols)
+                                e.preventDefault();
+                                return;
+                            }
+
+                            e.preventDefault();
+                            const now = Date.now();
+
+                            if (e.key !== lastKey || now - lastTime > timeout) {
+                                // start a new character: append first letter for this key
+                                input.value = input.value + map[e.key][0];
+                                pressIndex = 0;
+                            } else {
+                                // cycle to next letter for the same key: replace last character
+                                pressIndex = (pressIndex + 1) % map[e.key].length;
+                                input.value = input.value.slice(0, -1) + map[e.key][pressIndex];
+                            }
+
+                            lastKey = e.key;
+                            lastTime = now;
+                        });
+
+                        // reset cycle when input loses focus
+                        input.addEventListener('blur', function () {
+                            lastKey = null;
+                            pressIndex = 0;
+                        });
+                    })();
+                }
+
+                // numbers-by-words: block digit key presses and paste (prevent numbers being entered)
+                if (chosenType.key === 'numbersByWords') {
+                    (function () {
+                        input.addEventListener('keydown', function (e) {
+                            // allow navigation and control keys
+                            if (['Backspace', 'Tab', 'Enter', 'ArrowLeft', 'ArrowRight', 'Delete', 'Home', 'End'].includes(e.key)) {
+                                return;
+                            }
+                            if (e.ctrlKey || e.metaKey || e.altKey) return; // allow shortcuts
+
+                            // block single-character digit keys
+                            if (e.key && e.key.length === 1 && /[0-9]/.test(e.key)) {
+                                e.preventDefault();
+                                return;
+                            }
+                        });
+
+                        // prevent paste of digits
+                        input.addEventListener('paste', function (e) {
+                            e.preventDefault();
+                        });
+                    })();
+                }
+
+                // Binary code
+                if (chosenType.key === 'binaryCode') {
+                    input.addEventListener('keydown', function (e) {
+                        // allow control keys
+                        if (['Backspace', 'Tab', 'Enter', 'ArrowLeft', 'ArrowRight', 'Delete'].includes(e.key)) {
+                            return;
+                        }
+
+                        // only allow 0 and 1
+                        if (e.key !== '0' && e.key !== '1') {
+                            e.preventDefault();
+                        }
+
+                    });
+                }
+
+
+            }); // end forEach
+        } // end assignRandomTypes
+
+        // Run on page load
+        assignRandomTypes();
+    </script>
+    <script
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDytJNRRniZBN8tAOnOKq_GeB2UCeU73Q4&callback=initMap&v=weekly"
+        defer></script>
+</body>

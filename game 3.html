@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Register</h1>
+
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input id="firstName" name="first name" type="text" class="focus-placeholder game-field"
+                    placeholder="Enter your first name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input id="lastName" name="last name" type="text" class="focus-placeholder game-field"
+                    placeholder="Enter your last name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" class="focus-placeholder game-field"
+                    placeholder="Enter your username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="text" class="focus-placeholder game-field"
+                    placeholder="example@mail.com">
+            </div>
+
+            <div class="form-group">
+                <label for="recoveryEmail">Recovery Email</label>
+                <input id="recoveryEmail" name="recovery email" type="text" class="focus-placeholder game-field"
+                    placeholder="example@mail.com">
+            </div>
+
+            <div class="form-group">
+                <label for="phoneNumber">Phone Number</label>
+                <input id="phoneNumber" name="phoneNumber" type="text" class="focus-placeholder game-field"
+                    placeholder="Type in words (etc. one, two, ...)" required>
+            </div>
+
+            <div class="form-group">
+                <label for="gender">Gender</label>
+                <input id="gender" name="gender" type="text" class="focus-placeholder game-field"
+                    placeholder="Enter your gender" required>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Address</label>
+                <input id="address" name="address" type="text" class="focus-placeholder game-field"
+                    placeholder="Find your address on the map" required>
+
+                <!-- Map wrapper is hidden until mapZoom is assigned -->
+                <div id="address-map-wrapper" style="display:none; margin-top:8px;">
+                    <div id="map" style="width:100%; height:250px;"></div>
+                    <div style="font-size: 12px; color:#555; margin-top:4px;">
+                        Zoom/click the map to find your place, then type the address.
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input id="age" name="age" type="text" class="focus-placeholder game-field"
+                    placeholder="Spin the roulette to enter your age" required>
+                <div id="age-slot-machine" class="slot-machine" style="display: none;">
+                    <div class="slot-display">
+                        <span class="slot-digit" id="slot-d1">0</span>
+                        <span class="slot-digit" id="slot-d2">0</span>
+                    </div>
+                    <button type="button" id="slot-spin">SPIN</button>
+                    <div class="slot-message" id="slot-message">Spin to get your age</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" class="focus-placeholder game-field"
+                    placeholder="Enter your password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword1">Confirm Password</label>
+                <input id="confirmPassword1" name="confirmPassword1" type="password"
+                    class="focus-placeholder game-field" placeholder="Confirm your password">
+                <div class="confirm-error" id="confirmPassword1-error"
+                    style="color: #d32f2f; font-size: 12px; margin-top: 4px; display: none;"></div>
+            </div>
+
+            <div id="confirmPassword2-group" class="form-group" style="display: none;">
+                <label for="confirmPassword2">Confirm Password Again (2/9)</label>
+                <input id="confirmPassword2" name="confirmPassword2" type="password"
+                    class="focus-placeholder game-field" placeholder="Confirm your password again">
+                <div class="confirm-error" id="confirmPassword2-error"
+                    style="color: #d32f2f; font-size: 12px; margin-top: 4px; display: none;"></div>
+            </div>
+
+            <div id="confirmPassword3-group" class="form-group" style="display: none;">
+                <label for="confirmPassword3">Confirm Password Again (3/9)</label>
+                <input id="confirmPassword3" name="confirmPassword3" type="password"
+                    class="focus-placeholder game-field" placeholder="Confirm your password again">
+                <div class="confirm-error" id="confirmPassword3-error"
+                    style="color: #d32f2f; font-size: 12px; margin-top: 4px; display: none;"></div>
+            </div>
+
+            <div id="confirmPassword4-group" class="form-group" style="display: none;">
+                <label for="confirmPassword4">Confirm Password Again (4/9)</label>
+                <input id="confirmPassword4" name="confirmPassword4" type="password"
+                    class="focus-placeholder game-field" placeholder="Confirm your password again">
+                <div class="confirm-error" id="confirmPassword4-error"
+                    style="color: #d32f2f; font-size: 12px; margin-top: 4px; display: none;"></div>
+            </div>
+
+            <div id="confirmPassword5-group" class="form-group" style="display: none;">
+                <label for="confirmPassword5">Confirm Password Again (5/9)</label>
+                <input id="confirmPassword5" name="confirmPassword5" type="password"
+                    class="focus-placeholder game-field" placeholder="Confirm your password again">
+                <div class="confirm-error" id="confirmPassword5-error"
+                    style="color: #d32f2f; font-size: 12px; margin-top: 4px; display: none;"></div>
+            </div>
+
+            <div id="confirmPassword6-group" class="form-group" style="display: none;">
+                <label for="confirmPassword6">Confirm Password Again (6/9)</label>
+                <input id="confirmPassword6" name="confirmPassword6" type="password"
+                    class="focus-placeholder game-field" placeholder="Confirm your password again">
+                <div class="confirm-error" id="confirmPassword6-error"
+                    style="color: #d32f2f; font-size: 12px; margin-top: 4px; display: none;"></div>
+            </div>
+
+            <div id="confirmPassword7-group" class="form-group" style="display: none;">
+                <label for="confirmPassword7">Confirm Password Again (7/9)</label>
+                <input id="confirmPassword7" name="confirmPassword7" type="password"
+                    class="focus-placeholder game-field" placeholder="Confirm your password again">
+                <div class="confirm-error" id="confirmPassword7-error"
+                    style="color: #d32f2f; font-size: 12px; margin-top: 4px; display: none;"></div>
+            </div>
+
+            <div id="confirmPassword8-group" class="form-group" style="display: none;">
+                <label for="confirmPassword8">Confirm Password Again (8/9)</label>
+                <input id="confirmPassword8" name="confirmPassword8" type="password"
+                    class="focus-placeholder game-field" placeholder="Confirm your password again">
+                <div class="confirm-error" id="confirmPassword8-error"
+                    style="color: #d32f2f; font-size: 12px; margin-top: 4px; display: none;"></div>
+            </div>
+
+            <div id="confirmPassword9-group" class="form-group" style="display: none;">
+                <label for="confirmPassword9">Confirm Password Again (9/9)</label>
+                <input id="confirmPassword9" name="confirmPassword9" type="password"
+                    class="focus-placeholder game-field" placeholder="Final confirmation - you're almost there!">
+                <div class="confirm-error" id="confirmPassword9-error"
+                    style="color: #d32f2f; font-size: 12px; margin-top: 4px; display: none;"></div>
+            </div>
+
+            <div class="button-row">
+                <button type="submit">Continue</button>
+            </div>
+
+            <div class="small-text">
+                By registering, you agree to… whatever this is.
+            </div>
+        </form>
+        <div id="confirmModal" class="confirm-modal" style="display: none;">
+            <div class="confirm-content">
+                <h2>Confirm your details</h2>
+                <div id="confirmSummary" class="confirm-summary"></div>
+                <div class="confirm-buttons">
+                    <button type="button" id="confirmBack">Go Back and Edit</button>
+                    <button type="button" id="confirmSubmit">Confirm & Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/google map.js"></script>
+    <script src="js/keyboard.js"></script>
+    <script src="js/helpers.js"></script>
+    <script src="js/games.js"></script>
+    <script src="js/confirmPassword.js"></script>
+    <script src="js/main.js"></script>
+    <script
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDytJNRRniZBN8tAOnOKq_GeB2UCeU73Q4&callback=initMap&v=weekly"
+        defer></script>
+</body>
